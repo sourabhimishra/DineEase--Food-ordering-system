@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signup - Dineease</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background-image: url("https://images.pexels.com/photos/34969367/pexels-photo-34969367.jpeg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Dark overlay for readability */
+        .overlay {
+            background: rgba(0,0,0,0.6);
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .signup-box {
+            background: white;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px black;
+            text-align: center;
+            width: 320px;
+        }
+
+        h2 {
+            color: purple;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 12px;
+            width: 100%;
+            border: none;
+            border-radius: 25px;
+            background: green;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: darkgreen;
+        }
+
+        .login-link {
+            margin-top: 15px;
+            display: block;
+            color: blue;
+            text-decoration: none;
+        }
+
+        .login-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+    <div class="signup-box">
+        <h2>Create Your Dineease Account</h2>
+
+        <form method="POST" action="{{ url_for('signup') }}">
+            <input type="text" name="name" placeholder="Full Name" required>
+            <input type="email" name="email" placeholder="Email Address" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <input type="text" name="contact" placeholder="Contact Number" required>
+            <input type="text" name="address" placeholder="Address" required>
+
+            <button type="submit">Signup</button>
+        </form>
+
+        <a href="{{ url_for('login') }}" class="login-link">Already have an account? Login</a>
+    </div>
+
+</div>
+
+</body>
+</html>

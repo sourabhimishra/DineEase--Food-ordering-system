@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Profile - Dineease</title>
+    
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: Arial;
+            background: linear-gradient(135deg, #0091ff70, #289bff6d);
+        }
+
+        
+        .card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255,255,255,0.9);
+            padding: 30px;
+            width: 350px;
+            margin: 80px auto;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 0 20px black;
+            border: 3px dashed #ff5722;
+        }
+
+        h2 {
+            color: #e65100;
+        }
+
+        p {
+            font-size: 18px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 10px;
+            text-decoration: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+        }
+
+        .menu-btn {
+            background: navy;
+        }
+
+        .dash-btn {
+            background: purple;
+        }
+
+        
+        .food {
+            position: absolute;
+            font-size: 80px;
+            opacity: 0.2;
+        }
+
+        
+        .pizza {
+            animation: upDown 12s linear infinite;
+        }
+
+        .burger {
+            animation: leftRight 18s linear infinite;
+        }
+
+        .sandwich {
+            animation: diagonal 15s linear infinite;
+        }
+
+        .patties {
+            animation: reverseDiagonal 20s linear infinite;
+        }
+
+        @keyframes upDown {
+            0% { top: 100%; left: 10%; }
+            100% { top: -150px; left: 80%; }
+        }
+
+        @keyframes leftRight {
+            0% { left: -200px; top: 30%; }
+            100% { left: 100%; top: 60%; }
+        }
+
+        @keyframes diagonal {
+            0% { top: -150px; right: -150px; }
+            100% { top: 100%; right: 100%; }
+        }
+
+        @keyframes reverseDiagonal {
+            0% { bottom: -150px; left: -150px; }
+            100% { bottom: 100%; left: 100%; }
+        }
+
+    </style>
+</head>
+<body>
+
+
+<! --- MOVING FOOD (BIG SIZE) --- >
+<div class="food pizza">🍕</div>
+<div class="food burger">🍔</div>
+<div class="food sandwich">🥪</div>
+<div class="food patties">🥟</div>
+
+<div class="food pizza" style="font-size:120px; left:60%;">🍕</div>
+<div class="food burger" style="font-size:100px; top:70%;">🍔</div>
+<div class="food sandwich" style="font-size:100px; left:40%;">🥪</div>
+<div class="food patties" style="font-size:120px; left:80%;">🥟</div>
+
+
+
+<div class="card">
+    <h2>👤 User Profile</h2>
+
+    <p><b>Name:</b> {{ user.name }}</p>
+    <p><b>Email:</b> {{ user.email }}</p>
+    <p><b>Contact:</b> {{ user.contact }}</p>
+    <p><b>Address:</b> {{ user.address }}</p>
+
+    <a href="/menu" class="btn menu-btn">🍽 Go to Menu</a>
+    <br><br>
+    <a href="/dashboard" class="btn dash-btn">🏠 Go to Dashboard</a>
+</div>
+
+</body>
+</html>

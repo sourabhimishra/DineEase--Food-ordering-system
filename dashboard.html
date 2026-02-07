@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Dashboard - Dineease</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Segoe UI', cursive;
+        }
+
+        h1 {
+            position: fixed;
+            top: 20px;
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-size: 36px;
+            z-index: 10;
+            text-shadow: 2px 2px 10px black;
+        }
+
+        /* SLIDER CONTAINER */
+        .slider {
+            display: flex;
+            width: 300%;
+            height: 100vh;
+            transition: transform 0.6s ease-in-out;
+        }
+
+        /* EACH SLIDE */
+        .slide {
+            width: 100%;
+            height: 100vh;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* BACKGROUNDS FOR EACH SECTION */
+        #profile {
+            background-image: url("https://images.pexels.com/photos/3184325/pexels-photo-3184325.jpeg");
+            background-size: cover;
+            background-position: center;
+        }
+
+        #menu {
+            background-image: url("https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg");
+            background-size: cover;
+            background-position: center;
+        }
+
+        #logout {
+            background-image: url("https://images.pexels.com/photos/6062035/pexels-photo-6062035.jpeg");
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* BUTTON */
+        .btn {
+            background: rgb(0, 255, 255);
+            color: black;
+            padding: 15px 35px;
+            font-size: 22px;
+            border-radius: 40px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            background: white;
+        }
+
+        .hint {
+            position: fixed;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-size: 16px;
+            z-index: 10;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<h1>🍽 Welcome to Dineease</h1>
+
+<div class="slider" id="slider">
+
+    <!-- PROFILE SLIDE -->
+    <div class="slide" id="profile">
+        <a href="/profile">
+            <button class="btn">👤 User Profile</button>
+        </a>
+    </div>
+
+    <!-- MENU SLIDE -->
+    <div class="slide" id="menu">
+        <a href="/menu">
+            <button class="btn">📋 Menu</button>
+        </a>
+    </div>
+
+    <!-- LOGOUT SLIDE -->
+    <div class="slide" id="logout">
+        <a href="/logout">
+            <button class="btn">🚪 Logout</button>
+        </a>
+    </div>
+
+</div>
+
+<div class="hint">Swipe ⬅ or ➡ to change page</div>
+
+<script>
+    let index = 0;
+    let slider = document.getElementById("slider");
+
+    let startX = 0;
+    let endX = 0;
+
+    document.addEventListener("touchstart", function(e) {
+        startX = e.touches[0].clientX;
+    });
+
+    document.addEventListener("touchend", function(e) {
+        endX = e.changedTouches[0].clientX;
+        handleSwipe();
+    });
+
+    document.addEventListener("keydown", function(e){
+        if(e.key === "ArrowRight"){
+            next();
+        }
+        if(e.key === "ArrowLeft"){
+            prev();
+        }
+    });
+
+    function handleSwipe(){
+        if(endX < startX - 50){
+            next();
+        }
+        else if(endX > startX + 50){
+            prev();
+        }
+    }
+
+    function next(){
+        if(index < 2) index++;
+        slider.style.transform = "translateX(-" + (index * 100) + "vw)";
+    }
+
+    function prev(){
+        if(index > 0) index--;
+        slider.style.transform = "translateX(-" + (index * 100) + "vw)";
+    }
+</script>
+
+</body>
+</html>

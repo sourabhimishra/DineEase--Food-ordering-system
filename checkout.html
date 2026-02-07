@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout - Dineease</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', Arial, sans-serif;
+            background: #000;
+        }
+
+        /* 4 CORNER BACKGROUNDS */
+        .corner {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            background-size: cover;
+            opacity: 0.55;
+            z-index: -1;
+        }
+
+        .top-left {
+            top: 0;
+            left: 0;
+            background-image: url("https://i.pinimg.com/564x/7a/5c/2a/7a5c2a7b4b20d91e9a3c4ee981c5f5cf.jpg"); /* paying */
+        }
+
+        .top-right {
+            top: 0;
+            right: 0;
+            background-image: url("https://i.pinimg.com/564x/59/86/04/598604aab1ae14f8adfc0a8c2937df12.jpg"); /* eating */
+        }
+
+        .bottom-left {
+            bottom: 0;
+            left: 0;
+            background-image: url("https://i.pinimg.com/564x/48/88/70/488870b0bde6ea0e419c4355ad1167cb.jpg"); /* receiving */
+        }
+
+        .bottom-right {
+            bottom: 0;
+            right: 0;
+            background-image: url("https://i.pinimg.com/564x/67/30/83/67308396e55bb19c2654807f9d2dff9c.jpg"); /* delivering */
+        }
+
+        .overlay {
+            min-height: 100vh;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .checkout-container {
+            background: #fff;
+            width: 75%;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 25px black;
+            text-align: center;
+        }
+
+        h1 {
+            color: green;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: purple;
+            margin-top: 30px;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 15px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            font-size: 18px;
+        }
+
+        th {
+            background: #f5f5f5;
+        }
+
+        .total {
+            color: red;
+            font-size: 28px;
+            margin: 25px 0;
+            font-weight: bold;
+        }
+
+        .user-box {
+            border: 2px dashed #2196f3;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 15px;
+            background: #f9f9f9;
+        }
+
+        .payment-box {
+            margin-top: 25px;
+            padding: 15px;
+            background: #eee;
+            border-radius: 10px;
+        }
+
+        select {
+            padding: 10px;
+            width: 50%;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        .pay-btn {
+            margin-top: 25px;
+            padding: 15px 40px;
+            background: green;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .pay-btn:hover {
+            background: darkgreen;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 4 corner images -->
+<div class="corner top-left"></div>
+<div class="corner top-right"></div>
+<div class="corner bottom-left"></div>
+<div class="corner bottom-right"></div>
+
+<div class="overlay">
+
+    <div class="checkout-container">
+
+        <h1>✅ Confirm Your Order</h1>
+
+        <h2>🛒 Order Summary</h2>
+
+        <table>
+            <tr>
+                <th>Food ID</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Total</th>
+            </tr>
+
+            {% for item in cart %}
+            <tr>
+                <td>{{ item.item_id }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>₹{{ item.price }}</td>
+                <td>₹{{ item.total }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <h2 class="total">Total Amount : ₹{{ total }}</h2>
+
+        <!-- USER DETAILS -->
+        <div class="user-box">
+            <h2>👤 User Details</h2>
+            <p><strong>Name :</strong> {{ user.name }}</p>
+            <p><strong>Email :</strong> {{ user.email }}</p>
+            <p><strong>Contact :</strong> {{ user.contact }}</p>
+            <p><strong>Address :</strong> {{ user.address }}</p>
+        </div>
+
+        <!-- PAYMENT SECTION -->
+        <form action="{{ url_for('payment') }}" method="POST" class="payment-box">
+            <h2>💳 Select Payment Method</h2>
+
+            <select name="payment_method" required>
+                <option value="">Select Payment Mode</option>
+                <option value="upi">UPI</option>
+                <option value="card">Credit Card</option>
+                <option value="debit">Debit Card</option>
+                <option value="cod">Cash on Delivery</option>
+            </select>
+
+            <button type="submit" class="pay-btn">Proceed to Pay</button>
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

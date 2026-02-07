@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dineease Menu</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+
+            
+            background-image: url("https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+
+            padding: 20px;
+            margin: 0;
+        }
+
+        
+        .glass-box{
+            background: rgba(255,255,255,0.85);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #ff1744;
+            margin-bottom: 20px;
+            font-size: 40px;
+        }
+
+        /* SEARCH BOX */
+        .search-box {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .search-box input {
+            width: 60%;
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: none;
+            font-size: 16px;
+            outline: none;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+
+        .cuisine-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .cuisine-btn {
+            background-color: #ffca28;
+            border: none;
+            color: black;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .type-buttons {
+            display: none;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 25px;
+            background-color: white;
+            border-radius: 50px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+            margin-bottom: 25px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .type-buttons button {
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .veg-btn { background: #4caf50; color:white; }
+        .nonveg-btn { background:#f44336; color:white; }
+        .back-btn { background:#607d8b; color:white; }
+
+        .menu-section {
+            display: none;
+            background-color: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .menu-item img {
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #ff5722;
+            font-size: 18px;
+        }
+
+        
+        body.dark .glass-box,
+        body.dark .menu-section {
+            background: rgba(20,20,20,0.95);
+            color: white;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="glass-box">
+
+<h1>🍽 Dineease Menu</h1>
+
+<!-- 🔍 SEARCH BAR -->
+<div class="search-box">
+    <input type="text" id="searchInput" onkeyup="searchFood()" placeholder="Search your favourite food...">
+</div>
+
+<div style="text-align:center; margin-bottom:20px;">
+    <a href="{{ url_for('cart') }}" class="cuisine-btn">🛒 Go to Cart</a>
+</div>
+
+<div class="cuisine-buttons">
+    <button class="cuisine-btn" onclick="showTypeButtons('Indian')">Indian</button>
+    <button class="cuisine-btn" onclick="showTypeButtons('Chinese')">Chinese</button>
+    <button class="cuisine-btn" onclick="showTypeButtons('Italian')">Italian</button>
+    <button class="cuisine-btn" onclick="showTypeButtons('Mexican')">Mexican</button>
+    <button class="cuisine-btn" onclick="showTypeButtons('Thai')">Thai</button>
+</div>
+
+<div class="type-buttons" id="typeButtons">
+    <button class="veg-btn" onclick="showMenu('Veg')">Veg</button>
+    <button class="nonveg-btn" onclick="showMenu('Non-Veg')">Non-Veg</button>
+    <button class="back-btn" onclick="backToCuisine()">⬅ Back</button>
+</div>
+
+{% for category, types in categories.items() %}
+
+<!-- ✅ VEG SECTION -->
+<div class="menu-section" id="{{ category }}-Veg">
+    <h2>{{ category }} - Veg</h2>
+    {% for item in types['Veg'] %}
+    <div class="menu-item">
+        <img src="{{ item.image_url }}">
+        <div>
+            <p class="item-name"><strong>{{ item.name }}</strong></p>
+            <p class="price">₹{{ item.price }}</p>
+
+            <form onsubmit="addToCart(event, this)">
+                <input type="hidden" name="item_id" value="{{ item.id }}">
+                <input type="hidden" name="name" value="{{ item.name }}">
+                <input type="hidden" name="price" value="{{ item.price }}">
+
+                <button type="button" onclick="decrease(this)">-</button>
+                <input type="number" name="quantity" value="1" min="1" style="width:40px">
+                <button type="button" onclick="increase(this)">+</button>
+
+                <button type="submit">Add to Cart</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+
+<div class="menu-section" id="{{ category }}-Non-Veg">
+    <h2>{{ category }} - Non-Veg</h2>
+    {% for item in types['Non-Veg'] %}
+    <div class="menu-item">
+        <img src="{{ item.image_url }}">
+        <div>
+            <p class="item-name"><strong>{{ item.name }}</strong></p>
+            <p class="price">₹{{ item.price }}</p>
+
+            <form onsubmit="addToCart(event, this)">
+                <input type="hidden" name="item_id" value="{{ item.id }}">
+                <input type="hidden" name="name" value="{{ item.name }}">
+                <input type="hidden" name="price" value="{{ item.price }}">
+
+                <button type="button" onclick="decrease(this)">-</button>
+                <input type="number" name="quantity" value="1" min="1" style="width:40px">
+                <button type="button" onclick="increase(this)">+</button>
+
+                <button type="submit">Add to Cart</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endfor %}
+
+</div>
+
+<script>
+    let currentCuisine = '';
+
+    function showTypeButtons(cuisine) {
+        currentCuisine = cuisine;
+        document.getElementById('typeButtons').style.display = 'flex';
+        document.querySelector('.cuisine-buttons').style.display = 'none';
+    }
+
+    function showMenu(type) {
+        document.querySelectorAll('.menu-section').forEach(s => s.style.display = 'none');
+        document.getElementById(currentCuisine + '-' + type).style.display = 'block';
+    }
+
+    function backToCuisine() {
+        document.getElementById('typeButtons').style.display = 'none';
+        document.querySelector('.cuisine-buttons').style.display = 'flex';
+        document.querySelectorAll('.menu-section').forEach(s => s.style.display = 'none');
+    }
+
+    function increase(btn){
+        let input = btn.previousElementSibling;
+        input.value = parseInt(input.value) + 1;
+    }
+
+    function decrease(btn){
+        let input = btn.nextElementSibling;
+        if(input.value > 1) input.value = parseInt(input.value) - 1;
+    }
+
+    function addToCart(event, form){
+        event.preventDefault();
+        let formData = new FormData(form);
+
+        fetch("{{ url_for('add_to_cart') }}", {
+            method: "POST",
+            body: formData
+        })
+        .then(res => res.json())
+        .then(data => alert("✅ Item added to cart!"));
+    }
+
+    function searchFood() {
+        let input = document.getElementById("searchInput").value.toLowerCase();
+        let items = document.querySelectorAll(".menu-item");
+
+        items.forEach(item => {
+            let name = item.querySelector(".item-name").innerText.toLowerCase();
+            item.style.display = name.includes(input) ? "flex" : "none";
+        });
+    }
+</script>
+
+</body>
+</html>

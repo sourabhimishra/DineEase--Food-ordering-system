@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>    
+    <title>Login - Dineease</title>    
+    <style>    
+        body {    
+            background-image: url("https://images.pexels.com/photos/1640773/pexels-photo-1640773.jpeg");    
+            background-size: cover;    
+            background-repeat: no-repeat;    
+            background-position: center;    
+            font-family: 'Arial', sans-serif;    
+            color: blue;    
+            text-align: center;    
+            padding-top: 100px;    
+        }
+
+        h2 {    
+            font-size: 36px;    
+            margin-bottom: 20px;    
+        }
+
+        input {    
+            padding: 10px;    
+            margin: 10px;    
+            width: 200px;    
+        }    
+
+        button {    
+            padding: 10px 20px;    
+            background-color: blue;    
+            color: white;    
+            border: none;    
+            cursor: pointer;    
+            margin-top: 10px;    
+        }
+    </style>  
+</head>    
+
+<body>    
+    <h2>Login to Dineease</h2>    
+
+    <form action="{{ url_for('login') }}" method="POST">    
+        <input type="email" name="email" placeholder="Email" required><br>    
+        <input type="password" name="password" placeholder="Password" required><br>    
+        <button type="submit">Login</button>    
+    </form>    
+
+</body>    
+</html>
